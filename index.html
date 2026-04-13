@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TRS - Official Portal</title>
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet"/>
+  
+  <style>
+    :root { --trs-blue: #0a4d8c; --trs-green: #198754; --trs-dark: #12141a; --light: #f4f7fe; }
+    body { font-family: 'Poppins', sans-serif; background: var(--light); scroll-behavior: smooth; }
+    .hidden-section { display: none !important; }
+
+    /* Nav Styles */
+    .top-nav { background: white; border-bottom: 2px solid var(--trs-green); padding: 10px 0; position: sticky; top: 0; z-index: 2000; }
+    .nav-container { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .nav-links { display: flex; align-items: center; gap: 12px; overflow-x: auto; white-space: nowrap; }
+    .nav-links a { color: #333; text-decoration: none; font-size: 0.72rem; font-weight: 700; cursor: pointer; text-transform: uppercase; }
+    .main-logo { height: 45px; width: 45px; border-radius: 8px; object-fit: cover; }
+
+    /* Home Styles */
+    .hero-section { background: linear-gradient(rgba(10, 77, 140, 0.9), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1557804506-669a67965ba0'); background-size: cover; color: white; padding: 60px 0; text-align: center; }
+    .welcome-banner { background: var(--trs-blue); color: white; padding: 30px 0; border-radius: 40px 40px 0 0; margin-top: -30px; text-align: center; }
+    .prod-card { border-radius: 15px; border: none; box-shadow: 0 5px 15px rgba(0,0,0,0.05); background: white; overflow: hidden; transition: 0.3s; }
+    .prod-img { width: 100%; height: 200px; object-fit: cover; cursor: zoom-in; }
+    .ceo-card { background: white; border-radius: 25px; overflow: hidden; box-shadow: 0 15px 35px rgba(0,0,0,0.1); border-bottom: 8px solid var(--trs-green); }
+/* --- TRS PLANS SECTION CSS --- */
+
+#plans {
+    padding: 60px 0;
+    background-color: #f4f7fe; /* Light background */
+}
+
+#plans h3 {
+    font-weight: 800;
+    color: #12141a;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Plan Card Styling */
+.plan-card {
+    background: #ffffff;
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    border: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    height: 100%;
+    transition: transform 0.2s ease;
+}
+
+/* Card Title (Starter, Basic, etc.) */
+.plan-card h6 {
+    font-size: 0.9rem;
+    color: #64748b;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+/* Price Styling */
+.plan-card h4 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #198754; /* TRS Green color */
+    margin-bottom: 20px;
+}
+
+/* Join Button Styling */
+.btn-plan {
+    background-color: #12141a;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    width: 100%;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.btn-plan:hover {
+    background-color: #198754;
+    color: #ffffff;
+}
+
+/* Responsive Grid for Plans */
+.plans-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+@media (max-width: 576px) {
+    .plans-grid {
+        grid-template-columns: repeat(2, 1fr); /* Mobile pe 2 columns */
+    }
+    .plan-card h4 {
+        font-size: 1.5rem;
+    }
+} 
+    /* Dashboard Sidebar */
+    .sidebar { width: 260px; background: var(--trs-dark); height: 100vh; position: fixed; left: 0; top: 0; z-index: 1000; padding-top: 20px; }
+    .main-content { margin-left: 260px; padding: 25px; min-height: 100vh; }
+    .sidebar-link { padding: 12px 20px; display: flex; align-items: center; color: #94a3b8; text-decoration: none; font-size: 0.85rem; border-left: 4px solid transparent; transition: 0.3s; }
+    .sidebar-link:hover, .sidebar-link.active { background: #1a1c23; color: white; border-left-color: var(--trs-green); }
+    .sidebar-link i { margin-right: 12px; font-size: 1.1rem; }
+
+    /* Dashboard Products (Big & Same Size) */
+    .dash-prod-img { width: 100%; height: 250px; object-fit: cover; border-radius: 12px; cursor: zoom-in; border: 2px solid #ddd; transition: 0.3s; }
+    .dash-prod-img:hover { transform: scale(1.02); border-color: var(--trs-green); }
+
+    .social-footer a { color: white; font-size: 1.5rem; margin: 0 10px; transition: 0.3s; }
+    .social-footer a:hover { color: var(--trs-green); }
+
+    @media (max-width: 992px) { .sidebar { display: none; } .main-content { margin-left: 0; } }
+  </style>
+</head>
+<body>
+
+<div id="home-page">
+  <nav class="top-nav">
+    <div class="container nav-container">
+      <img src="WhatsApp Image 2026-04-10 at 3.04.16 PM.jpeg" class="main-logo">
+      <div class="nav-links">
+        <a onclick="document.getElementById('about-ceo').scrollIntoView()">About Us</a>
+        <a onclick="document.getElementById('contact-us').scrollIntoView()">Contact</a>
+        <a href="#plans">Join Us</a>
+        <a onclick="document.getElementById('contact-us').scrollIntoView()">FAQs</a>
+        <a href="#">Registration</a>
+        <a href="#">Login</a>
+        <a href="#products">Products</a>
+        <a href="#">Reviews</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero-section">
+    <div class="container"><h1 class="display-4 fw-bold">TEAM RISING STAR</h1><p class="lead">Building Future Together</p></div>
+  </header>
+
+  <section class="welcome-banner">
+    <div class="container"><h2 class="fw-bold mb-0">Welcome to Our Community</h2></div>
+  </section>
+
+  <section class="py-5" id="products">
+    <div class="container text-center">
+      <h3 class="fw-bold mb-5">Our Featured Products</h3>
+      <div class="row g-4">
+        <div class="col-md-4 col-6"><div class="prod-card"><img src="WhatsApp Image 2026-04-11 at 7.43.24 PM.jpeg" class="prod-img" onclick="zoomImg(this.src)"></div></div>
+        <div class="col-md-4 col-6"><div class="prod-card"><img src="WhatsApp Image 2026-04-11 at 7.43.25 PM.jpeg" class="prod-img" onclick="zoomImg(this.src)"></div></div>
+        <div class="col-md-4 col-6"><div class="prod-card"><img src="WhatsApp Image 2026-04-11 at 11.46.26 PM.jpeg" class="prod-img" onclick="zoomImg(this.src)"></div></div>
+        <div class="col-md-4 col-6"><div class="prod-card"><img src="WhatsApp Image 2026-04-11 at 11.46.27 PM.jpeg" class="prod-img" onclick="zoomImg(this.src)"></div></div>
+        <div class="col-md-4 col-6"><div class="prod-card"><img src="WhatsApp Image 2026-04-12 at 12.02.19 AM.jpeg" class="prod-img" onclick="zoomImg(this.src)"></div></div>
+        <div class="col-md-4 col-6"><div class="prod-card"><img src="WhatsApp Image 2026-04-12 at 12.06.26 AM.jpeg" class="prod-img" onclick="zoomImg(this.src)"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white">
+    <div class="container text-center">
+      <h3 class="fw-bold mb-5">Special Bundles</h3>
+      <div class="row g-4 justify-content-center">
+        <div class="col-md-5"><div class="prod-card p-3"><img src="WhatsApp Image 2026-04-13 at 9.12.41 AM.jpeg" class="img-fluid rounded mb-2"><h5>Starter Bundle</h5></div></div>
+        <div class="col-md-5"><div class="prod-card p-3"><img src="WhatsApp Image 2026-04-13 at 9.12.42 AM (1).jpeg" class="img-fluid rounded mb-2"><h5>Premium Bundle</h5></div></div>
+      </div>
+    </div>
+  </section>
+
+<section id="plans">
+    <div class="container text-center">
+        <h3>Our Plans</h3>
+        <div class="plans-grid">
+            <div class="plan-card">
+                <h6>Starter</h6>
+                <h4>1,500</h4>
+                <button class="btn-plan" onclick="goStep2()">Join</button>
+            </div>
+            <div class="plan-card">
+                <h6>Basic</h6>
+                <h4>3,000</h4>
+                <button class="btn-plan" onclick="goStep2()">Join</button>
+            </div>
+            <div class="plan-card">
+                <h6>Premium</h6>
+                <h4>4,500</h4>
+                <button class="btn-plan" onclick="goStep2()">Join</button>
+            </div>
+            <div class="plan-card">
+                <h6>Elite</h6>
+                <h4>6,000</h4>
+                <button class="btn-plan" onclick="goStep2()">Join</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+  <section class="py-5" id="about-ceo">
+    <div class="container">
+      <div class="ceo-card">
+        <div class="row g-0 align-items-center">
+          <div class="col-lg-5"><img src="WhatsApp Image 2026-04-11 at 4.43.13 AM.jpeg" class="img-fluid" /></div>
+          <div class="col-lg-7 p-4">
+            <h5 class="text-primary fw-bold">CEO & Founder</h5>
+            <h2 class="display-6 fw-bold">Mr. Kashif</h2>
+            <p>Leading Team Rising Star with excellence.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-5 bg-dark text-white text-center" id="contact-us">
+    <div class="social-footer mb-3">
+        <a href="https://wa.me/923704214137"><i class="bi bi-whatsapp"></i></a>
+        <a href="#"><i class="bi bi-facebook"></i></a>
+        <a href="#"><i class="bi bi-instagram"></i></a>
+    </div>
+    <p class="small mb-0">© 2026 Team Rising Star</p>
+  </footer>
+</div>
+
+<div id="pay-page" class="hidden-section py-5">
+  <div class="container text-center">
+    <div class="card p-4 shadow mx-auto" style="max-width: 400px; border-radius: 20px;">
+      <h4 class="fw-bold mb-4">Registration</h4>
+      <input type="text" id="user-name" class="form-control mb-3" placeholder="Username">
+      <input type="password" id="user-pass" class="form-control mb-3" placeholder="Password">
+      <div class="mb-3 text-start"><label class="small fw-bold">Payment Screen</label><input type="file" class="form-control"></div>
+      <button class="btn btn-success w-100 py-2 fw-bold" onclick="submitToAdmin()">ACTIVATE</button>
+    </div>
+  </div>
+</div>
+
+<div id="dash-page" class="hidden-section">
+  <div class="sidebar">
+    <div class="text-center mb-4"><img src="WhatsApp Image 2026-04-10 at 3.04.16 PM.jpeg" style="width: 60px; border-radius: 10px;"></div>
+    <nav>
+      <a href="#" class="sidebar-link active"><i class="bi bi-speedometer2"></i> Dashboard</a>
+      <a href="#" class="sidebar-link"><i class="bi bi-people"></i> Downline</a>
+      <a href="#" class="sidebar-link"><i class="bi bi-currency-dollar"></i> Earnings</a>
+      <a href="#" class="sidebar-link"><i class="bi bi-wallet2"></i> Payouts</a>
+      <a href="#" class="sidebar-link"><i class="bi bi-bank"></i> Deposits</a>
+      <a href="#" class="sidebar-link"><i class="bi bi-shield-check"></i> KYC</a>
+      <a href="#" class="sidebar-link"><i class="bi bi-person"></i> Profile</a>
+      <a href="#" class="sidebar-link text-danger mt-4" onclick="location.reload()"><i class="bi bi-box-arrow-left"></i> Logout</a>
+    </nav>
+  </div>
+
+  <div class="main-content">
+    <h4 class="fw-bold mb-4">Welcome, <span id="d-name">User</span></h4>
+    <div class="card p-3 border-0 shadow-sm mb-4">
+      <h6 class="fw-bold">Referral Link</h6>
+      <div class="input-group">
+        <input type="text" id="refLink" class="form-control" value="https://trs.com/join/ref?id=10293" readonly>
+        <button class="btn btn-primary" onclick="copyRef()">Copy</button>
+      </div>
+    </div>
+
+    <div class="card p-4 border-0 shadow-sm">
+      <h5 class="fw-bold mb-4">Dashboard Products (8 View)</h5>
+      <div class="row g-3">
+        <div class="col-md-3 col-6"><img src="WhatsApp Image 2026-04-11 at 7.43.24 PM.jpeg" class="dash-prod-img" onclick="zoomImg(this.src)"></div>
+        <div class="col-md-3 col-6"><img src="WhatsApp Image 2026-04-11 at 7.43.25 PM.jpeg" class="dash-prod-img" onclick="zoomImg(this.src)"></div>
+        <div class="col-md-3 col-6"><img src="WhatsApp Image 2026-04-11 at 11.46.26 PM.jpeg" class="dash-prod-img" onclick="zoomImg(this.src)"></div>
+        <div class="col-md-3 col-6"><img src="WhatsApp Image 2026-04-11 at 11.46.27 PM.jpeg" class="dash-prod-img" onclick="zoomImg(this.src)"></div>
+        <div class="col-md-3 col-6"><img src="WhatsApp Image 2026-04-12 at 12.02.19 AM.jpeg" class="dash-prod-img" onclick="zoomImg(this.src)"></div>
+        <div class="col-md-3 col-6"><img src="WhatsApp Image 2026-04-12 at 12.06.26 AM.jpeg" class="dash-prod-img" onclick="zoomImg(this.src)"></div>
+        <div class="col-md-3 col-6"><img src="./WhatsApp Image 2026-04-13 at 9.12.42 AM (1).jpeg" class="dash-prod-img" onclick="zoomImg(this.src)"></div>
+        <div class="col-md-3 col-6"><img src="./WhatsApp Image 2026-04-13 at 9.12.41 AM.jpeg" class="dash-prod-img" onclick="zoomImg(this.src)"></div>
+        
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="zoomModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content bg-transparent border-0 text-center"><img id="modalImg" src="" class="img-fluid rounded shadow-lg border border-3 border-white"></div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  function goStep2() { document.getElementById('home-page').classList.add('hidden-section'); document.getElementById('pay-page').classList.remove('hidden-section'); }
+  function submitToAdmin() { 
+    document.getElementById('d-name').innerText = document.getElementById('user-name').value || "User"; 
+    document.getElementById('pay-page').classList.add('hidden-section'); 
+    document.getElementById('dash-page').classList.remove('hidden-section'); 
+  }
+  function copyRef() { var copyText = document.getElementById("refLink"); copyText.select(); document.execCommand("copy"); alert("Copied!"); }
+  function zoomImg(src) { document.getElementById('modalImg').src = src; new bootstrap.Modal(document.getElementById('zoomModal')).show(); }
+</script>
+</body>
+</html>
